@@ -47,11 +47,11 @@ public class Game {
             System.out.println("Move would go beyond board, staying at current position");
         }
         
-        inGameStrategy.apply(this, currentPlayer);
+        inGameStrategy.apply(this);
         
-        boolean isWinner = winningStrategy.isWinner(this, currentPlayer);
+        boolean isWinner = winningStrategy.isWinner(this);
         if (isWinner) {
-            System.out.println(currentPlayer.getName() + " wins!");
+            System.out.println("Game has a winner!");
         }
         
         currentPlayerIndex = (currentPlayerIndex + 1) % players.size();
@@ -59,6 +59,10 @@ public class Game {
     
     public Board getBoard() { return board; }
     public List<Player> getPlayers() { return players; }
+    public Player getCurrentPlayer() { 
+        if (players.isEmpty()) return null;
+        return players.get(currentPlayerIndex); 
+    }
     public StartStrategy getStartStrategy() { return startStrategy; }
     public InGameStrategy getInGameStrategy() { return inGameStrategy; }
     public WinningStrategy getWinningStrategy() { return winningStrategy; }
